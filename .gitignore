@@ -1,0 +1,11 @@
+# Tech Tool files. They belong to Volvo and must never be added to this repository.
+/Login/
+/SharedDlls/
+/VolvoIt.*
+/volvoit.*
+VolvoIt.*.dll
+/Address*.txt
+
+# Build output. It is published in the releases.
+/RememberLogin/RememberLogin.exe
+/RememberLogin/TechToolUser.Login.dll

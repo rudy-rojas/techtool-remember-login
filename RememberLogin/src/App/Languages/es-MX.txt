@@ -1,0 +1,6 @@
+LanguageName=Español (México)
+Password=Password:
+CentralSystems=Conectar a Sistemas Centrales
+WorkOffline=Trabajo fuera de línea
+Ok=OK
+UserIdRequired=Ingrese el ID de usuario al que pertenece la contraseña.

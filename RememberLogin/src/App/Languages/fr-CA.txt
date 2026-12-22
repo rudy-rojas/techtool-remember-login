@@ -1,0 +1,6 @@
+LanguageName=Français (Canada)
+UserId=ID utilisateur :
+ConnectivityOptions=Options de connectivité
+CentralSystems=Connexion aux systèmes centraux
+WorkOffline=Travailler hors ligne
+UserIdRequired=Entrez l'ID utilisateur correspondant au mot de passe.
