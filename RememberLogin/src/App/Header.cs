@@ -29,7 +29,7 @@ namespace RememberLogin
 
         // Opening animation, in milliseconds. It is played only once, not each time the window is created again.
         // It waits a little at the beginning because Windows also animates the window when it opens.
-        const int Duration = 2000;
+        const int Duration = 1400;
         static bool played;
         readonly Stopwatch clock = new Stopwatch();
         float elapsed = Duration;
@@ -99,9 +99,9 @@ namespace RememberLogin
             float scale = Height / (float)DefaultHeight, width = Width / scale;
             bool mirrored = RightToLeft == RightToLeft.Yes;
             g.ScaleTransform(scale, scale);
-            DrawLine(g, width, mirrored, Progress(800, Duration));
-            DrawIcon(g, mirrored ? width - SideMargin - IconSize : SideMargin, scale, Progress(300, 1000));
-            DrawTitle(g, width, mirrored, Progress(600, 1500));
+            DrawLine(g, width, mirrored, Progress(550, Duration));
+            DrawIcon(g, mirrored ? width - SideMargin - IconSize : SideMargin, scale, Progress(200, 700));
+            DrawTitle(g, width, mirrored, Progress(400, 1050));
             base.OnPaint(e);
         }
 
