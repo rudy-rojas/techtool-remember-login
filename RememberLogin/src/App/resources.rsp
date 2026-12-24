@@ -1,4 +1,4 @@
-# Files embedded in RememberLogin.exe
+# Files embedded in Remember Login.exe
 /res:src\App\RememberLogin.ico,app.ico
 /res:src\App\TitleBar.ico,titlebar.ico
 /res:src\App\HeaderTitle.path,title.path

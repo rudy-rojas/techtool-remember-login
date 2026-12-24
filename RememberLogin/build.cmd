@@ -1,5 +1,5 @@
 @echo off
-rem Builds RememberLogin.exe and TechToolUser.Login.dll with the compiler included in Windows (.NET Framework 4).
+rem Builds Remember Login.exe and TechToolUser.Login.dll with the compiler included in Windows (.NET Framework 4).
 rem Both files must be kept together: the program copies the DLL to the Tech Tool folder.
 rem
 rem Usage: build.cmd ["Tech Tool folder"]
@@ -15,7 +15,7 @@ if not exist "%TECHTOOL%\%REFERENCE%" goto missing
 
 set "FW=%WINDIR%\Microsoft.NET\Framework\v4.0.30319"
 "%FW%\csc.exe" /nologo /target:library /out:TechToolUser.Login.dll "/lib:%FW%\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll "/r:%FW%\System.Xaml.dll" /r:System.Security.dll "/r:%TECHTOOL%\%REFERENCE%" src\LoginDll\*.cs src\Shared\*.cs || exit /b 1
-"%FW%\csc.exe" /nologo /target:winexe /out:RememberLogin.exe /win32manifest:src\App\app.manifest /win32icon:src\App\RememberLogin.ico @src\App\resources.rsp /r:System.Security.dll src\App\*.cs src\Shared\*.cs || exit /b 1
+"%FW%\csc.exe" /nologo /target:winexe "/out:Remember Login.exe" /win32manifest:src\App\app.manifest /win32icon:src\App\RememberLogin.ico @src\App\resources.rsp /r:System.Security.dll src\App\*.cs src\Shared\*.cs || exit /b 1
 echo Build succeeded.
 exit /b 0
 

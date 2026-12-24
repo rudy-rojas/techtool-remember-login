@@ -7,5 +7,5 @@ VolvoIt.*.dll
 /Address*.txt
 
 # Build output. It is published in the releases.
-/RememberLogin/RememberLogin.exe
+/RememberLogin/Remember Login.exe
 /RememberLogin/TechToolUser.Login.dll

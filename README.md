@@ -22,9 +22,9 @@ A small Windows program that makes the Tech Tool login window open with your use
 
 ## Use
 
-1. Get `RememberLogin.exe` and `TechToolUser.Login.dll` from the releases of this repository, or [build them](#build), and keep them in the same folder.
+1. Get `Remember Login.exe` and `TechToolUser.Login.dll` from the releases of this repository, or [build them](#build), and keep them in the same folder.
 2. Close Tech Tool.
-3. Open `RememberLogin.exe`, fill in what you want to remember and press **Save**. Windows asks for administrator permission if the Tech Tool folder needs it.
+3. Open `Remember Login.exe`, fill in what you want to remember and press **Save**. Windows asks for administrator permission if the Tech Tool folder needs it.
 4. Open Tech Tool as usual.
 
 After replacing the program with another version, open it and press **Save** once to update the installed DLL.
@@ -74,12 +74,12 @@ It is part of every Tech Tool installation and it is only read during the build.
    build.cmd "D:\Path\To\Tech Tool"
    ```
 
-4. When it says `Build succeeded.`, `RememberLogin.exe` and `TechToolUser.Login.dll` are in the `RememberLogin` folder.
+4. When it says `Build succeeded.`, `Remember Login.exe` and `TechToolUser.Login.dll` are in the `RememberLogin` folder.
 
 ### Problems
 
 - **`File not found: ...VolvoIt.Baf.Utility.dll`**: Tech Tool is not in that folder. Give the folder that contains `VolvoIt.Baf.Core.Ui.exe`.
-- **Access denied when writing the files**: close `RememberLogin.exe` and build again.
+- **Access denied when writing the files**: close `Remember Login.exe` and build again.
 - **The antivirus blocks the program**: it is not digitally signed, so some antivirus programs may report it. Review the source code, build it yourself and decide whether to trust it.
 
 ## How it works
@@ -88,12 +88,12 @@ Tech Tool reads from its configuration file which class shows the login window. 
 
 | Folder | Contents |
 |---|---|
-| `RememberLogin/src/App` | `RememberLogin.exe`: windows, settings, installation and restoration |
+| `RememberLogin/src/App` | `Remember Login.exe`: windows, settings, installation and restoration |
 | `RememberLogin/src/App/Languages` | Texts, one file for each language |
 | `RememberLogin/src/LoginDll` | `TechToolUser.Login.dll`: fills in the login window |
 | `RememberLogin/src/Shared` | Saved preferences and version, used by both |
 
-Command line: `RememberLogin.exe /restore` restores the original login. `/silent` shows no windows, `/folder <path>` sets the Tech Tool folder and `/language <code>` the language.
+Command line: `"Remember Login.exe" /restore` restores the original login. `/silent` shows no windows, `/folder <path>` sets the Tech Tool folder and `/language <code>` the language.
 
 ## License
 

@@ -1,4 +1,4 @@
-// Login preferences of the current Windows account. Shared by RememberLogin.exe and the login DLL.
+// Login preferences of the current Windows account. Shared by Remember Login.exe and the login DLL.
 // The password is encrypted with Windows DPAPI: only this Windows account can decrypt it.
 using System;
 using System.Collections.Generic;
