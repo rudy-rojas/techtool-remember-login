@@ -29,7 +29,7 @@ A small Windows program that makes the Tech Tool login window open with your use
 
 After replacing the program with another version, open it and press **Save** once to update the installed DLL.
 
-To undo everything, open **Settings** and press **Restore**. This also deletes your saved preferences.
+To undo everything, open **Settings** and press **Restore**. This removes the DLL and the backup, and deletes your saved user ID, password and connectivity options. To uninstall, delete the two files of the program afterwards. If you changed the language or the Tech Tool folder in **Settings**, also delete `%LOCALAPPDATA%\RememberLogin`.
 
 ## What it changes on your computer
 
