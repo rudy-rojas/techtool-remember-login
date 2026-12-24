@@ -25,9 +25,13 @@ namespace RememberLogin
 
         public void Save(string value)
         {
+            if (value == "")
+            {
+                UserSettings.DeleteWithFolder(filePath);
+                return;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-            if (value == "") File.Delete(filePath);
-            else File.WriteAllText(filePath, value);
+            File.WriteAllText(filePath, value);
         }
     }
 }

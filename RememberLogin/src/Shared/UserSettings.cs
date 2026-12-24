@@ -75,7 +75,8 @@ namespace RememberLogin
             DeleteWithFolder(PreviousFilePath);
         }
 
-        static void DeleteWithFolder(string file)
+        // The folder is also deleted if nothing else is left in it.
+        internal static void DeleteWithFolder(string file)
         {
             if (!File.Exists(file)) return;
             File.Delete(file);

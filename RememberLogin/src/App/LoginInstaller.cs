@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 namespace RememberLogin
 {
     // Installs or removes the login DLL in the Tech Tool folder.
-    // The only existing file it modifies is VolvoIt.Baf.Core.Ui.exe.config (a .backup is created first).
+    // The only existing file it modifies is VolvoIt.Baf.Core.Ui.exe.config (a .backup of the original is kept until it is restored).
     class LoginInstaller
     {
         public const string ProcessName = "VolvoIt.Baf.Core.Ui";
@@ -23,13 +23,14 @@ namespace RememberLogin
         static readonly Regex LoginSetting = new Regex(
             @"(<setting\s+name=""ExternalLoginWindow""[^>]*>\s*<value>)([^<]*)(</value>)");
 
-        readonly string configFile, loginFolder, originalDll, loginDll, previousUserFile, legacyDll, legacyUserFile;
+        readonly string configFile, backupFile, loginFolder, originalDll, loginDll, previousUserFile, legacyDll, legacyUserFile;
 
         public LoginInstaller(string folder)
         {
             Folder = folder.TrimEnd('\\');
             loginFolder = Path.Combine(folder, "Login");
             configFile = Path.Combine(folder, ConfigFileName);
+            backupFile = configFile + ".backup";
             originalDll = Path.Combine(loginFolder, "VolvoIt.Waf.Login.Ui.dll");
             loginDll = Path.Combine(loginFolder, LoginDllName);
             previousUserFile = Path.Combine(loginFolder, "TechToolUser.txt");
@@ -51,7 +52,8 @@ namespace RememberLogin
             get
             {
                 return ReadLoginSetting() != OriginalLogin
-                    || new[] { loginDll, previousUserFile, legacyDll, legacyUserFile }.Any(File.Exists);
+                    || new[] { loginDll, backupFile, previousUserFile, legacyDll, legacyUserFile }.Any(File.Exists)
+                    || DatedBackups.Any();
             }
         }
 
@@ -108,6 +110,7 @@ namespace RememberLogin
             WriteLoginSetting(ReadLoginSetting(), OriginalLogin);
             File.Delete(loginDll);
             DeletePreviousFiles();
+            File.Delete(backupFile);
         }
 
         // The DLL is distributed next to this program.
@@ -138,6 +141,17 @@ namespace RememberLogin
             File.Delete(previousUserFile);
             File.Delete(legacyDll);
             File.Delete(legacyUserFile);
+            foreach (string file in DatedBackups) File.Delete(file);
+        }
+
+        // Before version 2.7.7 an additional backup, with its date, was kept after each update of Tech Tool.
+        string[] DatedBackups
+        {
+            get
+            {
+                return Directory.GetFiles(Folder, ConfigFileName + ".backup.*")
+                    .Where(file => Regex.IsMatch(file, @"\.backup\.[0-9]{14}$")).ToArray();
+            }
         }
 
         string ReadLoginSetting()
@@ -168,16 +182,10 @@ namespace RememberLogin
             }
         }
 
+        // Only called with the original config. After an update of Tech Tool it replaces the older backup.
         void BackUpConfig()
         {
-            string backup = configFile + ".backup";
-            if (File.Exists(backup))
-            {
-                if (File.ReadAllBytes(backup).SequenceEqual(File.ReadAllBytes(configFile))) return;
-                // The config was updated since the last backup: keep the older backup too.
-                File.Move(backup, backup + "." + DateTime.Now.ToString("yyyyMMddHHmmss"));
-            }
-            File.Copy(configFile, backup);
+            File.Copy(configFile, backupFile, true);
         }
     }
 }

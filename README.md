@@ -36,7 +36,7 @@ To undo everything, open **Settings** and press **Restore**. This also deletes y
 | Where | What |
 |---|---|
 | `Login\TechToolUser.Login.dll`, in the Tech Tool folder | Added |
-| `VolvoIt.Baf.Core.Ui.exe.config`, in the Tech Tool folder | The value of the `ExternalLoginWindow` setting. A `.backup` copy of the file is created first |
+| `VolvoIt.Baf.Core.Ui.exe.config`, in the Tech Tool folder | The value of the `ExternalLoginWindow` setting. A `.backup` copy of the original file is kept until you press **Restore** |
 | `%LOCALAPPDATA%\RememberLogin` | Your preferences and the settings of this program |
 
 The programs and libraries of Tech Tool are not modified.
