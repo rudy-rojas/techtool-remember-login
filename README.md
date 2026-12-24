@@ -18,7 +18,7 @@ A small Windows program that makes the Tech Tool login window open with your use
 ## Requirements
 
 - Windows with .NET Framework 4 (included in Windows 10 and 11).
-- Tech Tool installed.
+- Tech Tool installed. The program was tested with Tech Tool 2.8.360; other versions may work, but they have not been tested.
 
 ## Use
 
